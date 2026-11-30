@@ -13,15 +13,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.edu.ifpe.jsreboques.ui.components.ClienteCard
 import br.edu.ifpe.jsreboques.ui.components.InfoCard
 import br.edu.ifpe.jsreboques.ui.components.InfoCardType
@@ -29,10 +28,6 @@ import br.edu.ifpe.jsreboques.ui.components.JsBottomBar
 import br.edu.ifpe.jsreboques.ui.components.JsHeader
 import br.edu.ifpe.jsreboques.ui.components.SearchField
 import br.edu.ifpe.jsreboques.ui.navigation.NavTarget
-import br.edu.ifpe.jsreboques.ui.theme.JsBackground
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsSecondary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
 
 @Composable
 fun ClientesScreen(
@@ -52,14 +47,19 @@ fun ClientesScreen(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { viewModel.openModal() },
-                containerColor = JsSecondary,
-                contentColor = JsPrimary,
-                shape = RoundedCornerShape(24.dp),
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(12.dp),
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Novo cliente", fontWeight = FontWeight.Bold) }
+                text = { 
+                    Text(
+                        text = "Novo cliente",
+                        style = MaterialTheme.typography.labelLarge
+                    ) 
+                }
             )
         },
-        containerColor = JsBackground
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -72,17 +72,16 @@ fun ClientesScreen(
                 placeholder = "Buscar nome ou documento"
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = "${state.filteredClientes.size} clientes cadastrados",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = JsTextPrimary,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             LazyColumn(
                 modifier = Modifier

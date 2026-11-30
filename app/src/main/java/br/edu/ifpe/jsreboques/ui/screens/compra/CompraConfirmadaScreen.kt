@@ -43,14 +43,7 @@ import br.edu.ifpe.jsreboques.ui.components.PrimaryButton
 import br.edu.ifpe.jsreboques.ui.components.SecondaryButton
 import br.edu.ifpe.jsreboques.ui.components.getStatusType
 import br.edu.ifpe.jsreboques.ui.navigation.NavTarget
-import br.edu.ifpe.jsreboques.ui.theme.InfoCardBg
-import br.edu.ifpe.jsreboques.ui.theme.InfoCardBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsBackground
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsSurface
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
+import androidx.compose.material3.MaterialTheme
 import br.edu.ifpe.jsreboques.ui.theme.StatusBaixoBg
 import br.edu.ifpe.jsreboques.ui.theme.StatusBaixoText
 import br.edu.ifpe.jsreboques.ui.theme.StatusNormalBg
@@ -109,7 +102,7 @@ fun CompraConfirmadaScreen(
         bottomBar = {
             JsBottomBar(currentRoute = currentRoute, onNavigate = onNavigate)
         },
-        containerColor = JsBackground
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -142,67 +135,67 @@ fun CompraConfirmadaScreen(
                 text = "Compra registrada!",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = JsTextPrimary
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = "$quantidade unidades de $reboqueNome\nforam adicionadas ao estoque.",
                 fontSize = 14.sp,
-                color = JsTextSecondary,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
 
             // Summary card
             Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = JsSurface),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, JsBorder, RoundedCornerShape(16.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = reboqueNome,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
-                        color = JsTextPrimary
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Marca / Modelo", fontSize = 13.sp, color = JsTextSecondary)
+                        Text("Marca / Modelo", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
-                        Text(reboqueModelo, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                        Text(reboqueModelo, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
 
                     Spacer(modifier = Modifier.height(6.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Quantidade comprada", fontSize = 13.sp, color = JsTextSecondary)
+                        Text("Quantidade comprada", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
-                        Text("$quantidade unidades", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                        Text("$quantidade unidades", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
 
                     Spacer(modifier = Modifier.height(6.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Custo unitário", fontSize = 13.sp, color = JsTextSecondary)
+                        Text("Custo unitário", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
-                        Text(CurrencyFormatter.formatCents(valorUnitarioCents), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                        Text(CurrencyFormatter.formatCents(valorUnitarioCents), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))
-                    Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(JsBorder))
+                    Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Custo total", fontSize = 14.sp, color = JsTextSecondary)
+                        Text("Custo total", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
                         Text(
                             CurrencyFormatter.formatCents(valorTotalCents),
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
-                            color = JsPrimary
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -210,16 +203,16 @@ fun CompraConfirmadaScreen(
 
             // Card "Estoque atualizado"
             Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = InfoCardBg),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .border(1.dp, InfoCardBorder, RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RoundedCornerShape(12.dp))
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Estoque atualizado", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = JsPrimary)
+                        Text("Estoque atualizado", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                         Spacer(modifier = Modifier.weight(1f))
                         Box(
                             modifier = Modifier
@@ -255,7 +248,7 @@ fun CompraConfirmadaScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = null,
-                            tint = JsTextSecondary,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
 
@@ -277,9 +270,9 @@ fun CompraConfirmadaScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Total geral em estoque", fontSize = 12.sp, color = JsTextSecondary)
+                        Text("Total geral em estoque", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
-                        Text("${state.totalEstoqueGeral - quantidade} → ${state.totalEstoqueGeral} un.", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                        Text("${state.totalEstoqueGeral - quantidade} → ${state.totalEstoqueGeral} un.", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }

@@ -1,8 +1,7 @@
 package br.edu.ifpe.jsreboques.ui.screens.venda
 
-import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,6 +24,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -38,12 +38,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.edu.ifpe.jsreboques.data.local.entity.TipoCliente
 import br.edu.ifpe.jsreboques.ui.components.FooterNote
 import br.edu.ifpe.jsreboques.ui.components.InfoCard
@@ -54,14 +51,6 @@ import br.edu.ifpe.jsreboques.ui.components.PrimaryButton
 import br.edu.ifpe.jsreboques.ui.components.SecondaryButton
 import br.edu.ifpe.jsreboques.ui.components.StatusChip
 import br.edu.ifpe.jsreboques.ui.navigation.NavTarget
-import br.edu.ifpe.jsreboques.ui.theme.InfoCardBg
-import br.edu.ifpe.jsreboques.ui.theme.InfoCardBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsBackground
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsSurface
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
 import br.edu.ifpe.jsreboques.util.CurrencyFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,11 +84,15 @@ fun NovaVendaScreen(
         snackbarHost = {
             if (state.showSnackbar) {
                 Snackbar(
-                    containerColor = Color(0xFF1E293B),
-                    contentColor = Color.White,
+                    containerColor = MaterialTheme.colorScheme.inverseSurface,
+                    contentColor = MaterialTheme.colorScheme.inverseOnSurface,
                     action = {
                         IconButton(onClick = { viewModel.dismissSnackbar() }) {
-                            Icon(Icons.Outlined.Close, contentDescription = "Fechar", tint = Color.White)
+                            Icon(
+                                imageVector = Icons.Outlined.Close,
+                                contentDescription = "Fechar",
+                                tint = MaterialTheme.colorScheme.inverseOnSurface
+                            )
                         }
                     },
                     modifier = Modifier.padding(16.dp)
@@ -108,38 +101,36 @@ fun NovaVendaScreen(
                 }
             }
         },
-        containerColor = JsBackground
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = "Registrar venda",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = JsTextPrimary
-            )
-            Text(
-                text = "Selecione o cliente e confira o saldo antes de confirmar.",
-                fontSize = 13.sp,
-                color = JsTextSecondary
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
+            Column {
+                Text(
+                    text = "Registrar venda",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "Selecione o cliente e o reboque para iniciar.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
 
             // Dropdown Cliente *
             ExposedDropdownMenuBox(
                 expanded = expandedCliente,
                 onExpandedChange = { expandedCliente = !expandedCliente }
             ) {
-                val clienteName = state.selectedCliente?.nome ?: "Selecione um cliente"
+                val clienteName = state.selectedCliente?.nome ?: ""
                 val clienteTipo = if (state.selectedCliente?.tipo == TipoCliente.FISICA) "Pessoa física" else "Pessoa jurídica"
 
                 OutlinedTextField(
@@ -147,12 +138,15 @@ fun NovaVendaScreen(
                     onValueChange = {},
                     readOnly = true,
                     label = { Text("Cliente *") },
-                    supportingText = { Text("$clienteTipo • Cadastro demonstrativo") },
+                    placeholder = { Text("Selecione um cliente") },
+                    supportingText = if (state.selectedCliente != null) {
+                        { Text("$clienteTipo • Cadastro demonstrativo") }
+                    } else null,
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedCliente) },
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = JsPrimary,
-                        unfocusedBorderColor = JsBorder
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
                     ),
                     modifier = Modifier
                         .menuAnchor()
@@ -180,18 +174,19 @@ fun NovaVendaScreen(
                 expanded = expandedReboque,
                 onExpandedChange = { expandedReboque = !expandedReboque }
             ) {
-                val reboqueLabel = state.selectedReboque?.let { "${it.reboque.nome} • ${it.reboque.modelo}" } ?: "Selecione um reboque"
+                val reboqueLabel = state.selectedReboque?.let { "${it.reboque.nome} • ${it.reboque.modelo}" } ?: ""
 
                 OutlinedTextField(
                     value = reboqueLabel,
                     onValueChange = {},
                     readOnly = true,
                     label = { Text("Reboque *") },
+                    placeholder = { Text("Selecione um reboque") },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedReboque) },
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = JsPrimary,
-                        unfocusedBorderColor = JsBorder
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
                     ),
                     modifier = Modifier
                         .menuAnchor()
@@ -221,9 +216,8 @@ fun NovaVendaScreen(
             ) {
                 Text(
                     text = "${CurrencyFormatter.formatCents(state.valorUnitarioCents)} / un.",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = JsTextPrimary
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 StatusChip(
@@ -242,56 +236,52 @@ fun NovaVendaScreen(
                     if (isQuantityError) {
                         Text(
                             text = "Máximo disponível: ${state.saldoAtual} unidades",
-                            color = Color(0xFFB3261E)
+                            color = MaterialTheme.colorScheme.error
                         )
                     } else {
-                        Text("Informe a quantidade de unidades vendidas")
+                        Text("Informe a quantidade vendida")
                     }
                 },
                 isError = isQuantityError,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = if (isQuantityError) Color(0xFFB3261E) else JsPrimary,
-                    unfocusedBorderColor = if (isQuantityError) Color(0xFFB3261E) else JsBorder
+                    focusedBorderColor = if (isQuantityError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = if (isQuantityError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(4.dp))
-
             // Card "Resumo da venda"
             Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = InfoCardBg),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .border(1.dp, InfoCardBorder, RoundedCornerShape(16.dp))
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
+                ),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = "Resumo da venda",
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = JsPrimary
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.primary
                     )
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = "${state.quantidade} un. × ${CurrencyFormatter.formatCents(state.valorUnitarioCents)}",
-                            fontSize = 13.sp,
-                            color = JsTextSecondary
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.weight(1f))
                         Text(
                             text = CurrencyFormatter.formatCents(state.valorTotalCents),
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = JsTextPrimary
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
@@ -299,26 +289,25 @@ fun NovaVendaScreen(
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "Valor total (R$)",
-                            fontSize = 14.sp,
-                            color = JsTextSecondary
+                            text = "Valor total",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.weight(1f))
                         Text(
-                            text = CurrencyFormatter.formatCents(state.valorTotalCents).replace("R$", "").trim(),
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = JsPrimary
+                            text = CurrencyFormatter.formatCents(state.valorTotalCents),
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = if (isInsufficient) "Estoque preservado" else "Saldo após confirmar",
-                            fontSize = 13.sp,
-                            color = JsTextSecondary
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.weight(1f))
                         Text(
@@ -327,9 +316,8 @@ fun NovaVendaScreen(
                             } else {
                                 "${state.saldoAtual} un. → ${state.saldoApos} un."
                             },
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = JsTextPrimary
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }

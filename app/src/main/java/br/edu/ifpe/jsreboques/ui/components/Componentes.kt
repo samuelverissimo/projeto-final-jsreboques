@@ -39,7 +39,14 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import br.edu.ifpe.jsreboques.AppContainer
 import br.edu.ifpe.jsreboques.JsReboquesApp
 import br.edu.ifpe.jsreboques.domain.StatusEstoque
-import br.edu.ifpe.jsreboques.ui.theme.*
+import br.edu.ifpe.jsreboques.ui.theme.AmareloFundo
+import br.edu.ifpe.jsreboques.ui.theme.AmareloTexto
+import br.edu.ifpe.jsreboques.ui.theme.VerdeFundo
+import br.edu.ifpe.jsreboques.ui.theme.VerdeTexto
+import br.edu.ifpe.jsreboques.ui.theme.VermelhoFundo
+import br.edu.ifpe.jsreboques.ui.theme.VermelhoTexto
+import br.edu.ifpe.jsreboques.ui.theme.WarningCardBg
+import br.edu.ifpe.jsreboques.ui.theme.WarningCardText
 
 /** Cria o ViewModel entregando o AppContainer (repositórios) para ele. */
 @Composable
@@ -65,9 +72,9 @@ fun CabecalhoTela(
             }
         } else {
             Box(
-                Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AzulPrimario),
+                Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center
-            ) { Text("JS", color = Color.White, fontWeight = FontWeight.Bold) }
+            ) { Text("JS", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold) }
         }
         Spacer(Modifier.width(12.dp))
         Column {
@@ -90,9 +97,9 @@ fun Cartao(
     aoClicar: (() -> Unit)? = null,
     conteudo: @Composable ColumnScope.() -> Unit
 ) {
-    val cores = CardDefaults.cardColors(containerColor = Color.White)
+    val cores = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     val borda = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    val forma = RoundedCornerShape(16.dp)
+    val forma = RoundedCornerShape(12.dp)
     if (aoClicar != null) {
         Card(onClick = aoClicar, modifier = modifier, shape = forma, colors = cores, border = borda, content = conteudo)
     } else {
@@ -100,13 +107,15 @@ fun Cartao(
     }
 }
 
-/** Cartão azul-claro (resumos). */
 @Composable
 fun CartaoSuave(modifier: Modifier = Modifier, conteudo: @Composable ColumnScope.() -> Unit) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = AzulSuave),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
         content = conteudo
     )
 }
@@ -116,19 +125,19 @@ enum class TipoAviso { INFO, SUCESSO, ALERTA, ERRO }
 @Composable
 fun CartaoAviso(tipo: TipoAviso, titulo: String, texto: String, modifier: Modifier = Modifier) {
     val (fundo, cor, icone) = when (tipo) {
-        TipoAviso.INFO -> Triple(AzulSuave, AzulPrimario, Icons.Outlined.Info)
+        TipoAviso.INFO -> Triple(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant, Icons.Outlined.Info)
         TipoAviso.SUCESSO -> Triple(VerdeFundo, VerdeTexto, Icons.Outlined.CheckCircle)
-        TipoAviso.ALERTA -> Triple(AmareloFundo, AmareloTexto, Icons.Outlined.Warning)
-        TipoAviso.ERRO -> Triple(VermelhoFundo, VermelhoTexto, Icons.Outlined.Warning)
+        TipoAviso.ALERTA -> Triple(WarningCardBg, WarningCardText, Icons.Outlined.Warning)
+        TipoAviso.ERRO -> Triple(MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer, Icons.Outlined.Warning)
     }
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(fundo).padding(16.dp),
+        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(fundo).padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Icon(icone, contentDescription = null, tint = cor)
         Column {
-            Text(titulo, color = cor, fontWeight = FontWeight.Bold)
-            Text(texto, color = cor, style = MaterialTheme.typography.bodyMedium)
+            Text(titulo, color = cor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+            Text(texto, color = cor, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -228,12 +237,12 @@ fun CampoBusca(valor: String, aoMudar: (String) -> Unit, dica: String) {
         placeholder = { Text(dica) },
         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
         singleLine = true,
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = AzulSuave,
-            unfocusedContainerColor = AzulSuave,
-            unfocusedBorderColor = Color.Transparent,
-            focusedBorderColor = AzulPrimario
+            focusedContainerColor = MaterialTheme.colorScheme.surface,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            focusedBorderColor = MaterialTheme.colorScheme.primary
         ),
         modifier = Modifier.fillMaxWidth()
     )
@@ -252,11 +261,11 @@ fun FiltroChips(opcoes: List<String>, selecionado: String, aoSelecionar: (String
                 leadingIcon = if (marcado) {
                     { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
                 } else null,
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(12.dp),
                 colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = AzulClaro,
-                    selectedLabelColor = AzulPrimario,
-                    selectedLeadingIconColor = AzulPrimario
+                    selectedContainerColor = MaterialTheme.colorScheme.secondary,
+                    selectedLabelColor = MaterialTheme.colorScheme.onSecondary,
+                    selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondary
                 )
             )
         }
@@ -272,28 +281,29 @@ fun BotaoPrimario(
     habilitado: Boolean = true,
     icone: ImageVector? = null
 ) {
-    Button(
+    PrimaryButton(
+        text = texto,
         onClick = aoClicar,
+        modifier = modifier,
         enabled = habilitado,
-        modifier = modifier.fillMaxWidth().height(56.dp),
-        shape = RoundedCornerShape(28.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
-    ) {
-        if (icone != null) {
-            Icon(icone, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(texto, fontWeight = FontWeight.SemiBold)
-    }
+        icon = icone
+    )
 }
 
 @Composable
 fun BotaoSecundario(texto: String, aoClicar: () -> Unit, modifier: Modifier = Modifier) {
     OutlinedButton(
         onClick = aoClicar,
-        modifier = modifier.fillMaxWidth().height(56.dp),
-        shape = RoundedCornerShape(28.dp)
-    ) { Text(texto, fontWeight = FontWeight.SemiBold, color = AzulPrimario) }
+        modifier = modifier.fillMaxWidth().height(52.dp),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+    ) {
+        Text(
+            texto,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
+    }
 }
 
 // ------------------------------------------------------------------ diversos
@@ -332,7 +342,8 @@ fun MensagemCentral(
     texto: String,
     rotuloBotao: String,
     aoClicar: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    icone: ImageVector = Icons.Outlined.Info
 ) {
     Column(
         modifier = modifier
@@ -341,14 +352,25 @@ fun MensagemCentral(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = texto, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+        Icon(
+            imageVector = icone,
+            contentDescription = null,
+            modifier = Modifier.size(64.dp),
+            tint = MaterialTheme.colorScheme.outline
+        )
         Spacer(Modifier.height(16.dp))
-        Button(
-            onClick = aoClicar,
-            colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
-        ) {
-            Text(rotuloBotao)
-        }
+        Text(
+            text = texto,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(24.dp))
+        BotaoPrimario(
+            texto = rotuloBotao,
+            aoClicar = aoClicar,
+            modifier = Modifier.widthIn(min = 200.dp)
+        )
     }
 }
 

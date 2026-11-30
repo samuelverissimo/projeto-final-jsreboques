@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -27,10 +28,6 @@ import br.edu.ifpe.jsreboques.data.local.relation.ReboqueComEstoque
 import br.edu.ifpe.jsreboques.ui.components.InfoCard
 import br.edu.ifpe.jsreboques.ui.components.InfoCardType
 import br.edu.ifpe.jsreboques.ui.components.PrimaryButton
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
 
 @Composable
 fun AjusteEstoqueDialog(
@@ -51,23 +48,23 @@ fun AjusteEstoqueDialog(
         title = {
             Text(
                 text = actionTitle,
-                fontSize = 20.sp,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = JsTextPrimary
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = "${reboqueComEstoque.reboque.nome} (${reboqueComEstoque.reboque.modelo})",
-                    fontSize = 15.sp,
+                    style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Bold,
-                    color = JsPrimary
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = "Saldo atual: ${reboqueComEstoque.quantidadeEstoque} unidades",
-                    fontSize = 13.sp,
-                    color = JsTextSecondary
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -88,8 +85,8 @@ fun AjusteEstoqueDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = JsPrimary,
-                        unfocusedBorderColor = JsBorder
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
                     ),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -105,8 +102,8 @@ fun AjusteEstoqueDialog(
                     placeholder = { Text(if (isEntrada) "Ex: Ajuste físico de inventário" else "Ex: Saída manual • uso interno") },
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = JsPrimary,
-                        unfocusedBorderColor = JsBorder
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
                     ),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -120,14 +117,14 @@ fun AjusteEstoqueDialog(
                     val qtn = quantidadeText.toIntOrNull() ?: 0
                     onConfirm(qtn, motivo)
                 },
-                modifier = Modifier.height(44.dp)
+                modifier = Modifier.height(52.dp)
             )
         },
         dismissButton = {
             TextButton(onClick = onDismissRequest) {
-                Text("Cancelar", color = JsTextSecondary)
+                Text("Cancelar", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        shape = RoundedCornerShape(20.dp)
+        shape = RoundedCornerShape(12.dp)
     )
 }

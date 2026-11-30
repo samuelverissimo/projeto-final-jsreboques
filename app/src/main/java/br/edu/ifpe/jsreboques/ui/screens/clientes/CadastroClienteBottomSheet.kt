@@ -35,14 +35,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.edu.ifpe.jsreboques.data.local.entity.TipoCliente
+import androidx.compose.material3.MaterialTheme
 import br.edu.ifpe.jsreboques.ui.components.InfoCard
 import br.edu.ifpe.jsreboques.ui.components.InfoCardType
 import br.edu.ifpe.jsreboques.ui.components.PrimaryButton
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsSecondary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,24 +69,23 @@ fun CadastroClienteBottomSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = "Novo cliente",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = onDismissRequest) {
                     Icon(
                         imageVector = Icons.Outlined.Close,
                         contentDescription = "Fechar",
-                        tint = JsTextSecondary
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
             Text(
                 text = "Preencha os dados de contato. Campos com * são obrigatórios.",
-                fontSize = 13.sp,
-                color = JsTextSecondary
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -113,18 +108,18 @@ fun CadastroClienteBottomSheet(
                     },
                     label = { Text("Pessoa física") },
                     leadingIcon = if (tipo == TipoCliente.FISICA) {
-                        { Icon(Icons.Default.Check, contentDescription = null, tint = JsPrimary) }
+                        { Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary) }
                     } else null,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(8.dp),
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = JsSecondary,
-                        containerColor = Color.White
+                        selectedContainerColor = MaterialTheme.colorScheme.secondary,
+                        containerColor = MaterialTheme.colorScheme.surface
                     ),
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
                         selected = tipo == TipoCliente.FISICA,
-                        borderColor = JsBorder,
-                        selectedBorderColor = JsSecondary
+                        borderColor = MaterialTheme.colorScheme.outlineVariant,
+                        selectedBorderColor = MaterialTheme.colorScheme.secondary
                     )
                 )
 
@@ -136,18 +131,18 @@ fun CadastroClienteBottomSheet(
                     },
                     label = { Text("Pessoa jurídica") },
                     leadingIcon = if (tipo == TipoCliente.JURIDICA) {
-                        { Icon(Icons.Default.Check, contentDescription = null, tint = JsPrimary) }
+                        { Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary) }
                     } else null,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(8.dp),
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = JsSecondary,
-                        containerColor = Color.White
+                        selectedContainerColor = MaterialTheme.colorScheme.secondary,
+                        containerColor = MaterialTheme.colorScheme.surface
                     ),
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
                         selected = tipo == TipoCliente.JURIDICA,
-                        borderColor = JsBorder,
-                        selectedBorderColor = JsSecondary
+                        borderColor = MaterialTheme.colorScheme.outlineVariant,
+                        selectedBorderColor = MaterialTheme.colorScheme.secondary
                     )
                 )
             }
@@ -162,8 +157,8 @@ fun CadastroClienteBottomSheet(
                 placeholder = { Text(if (tipo == TipoCliente.FISICA) "Ex: Rafael Almeida Santos" else "Ex: Transportadora Silva") },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = JsPrimary,
-                    unfocusedBorderColor = JsBorder
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -179,8 +174,8 @@ fun CadastroClienteBottomSheet(
                 placeholder = { Text("(11) 90000-0404") },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = JsPrimary,
-                    unfocusedBorderColor = JsBorder
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -196,8 +191,8 @@ fun CadastroClienteBottomSheet(
                 placeholder = { Text("rafael.santos@example.com") },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = JsPrimary,
-                    unfocusedBorderColor = JsBorder
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -216,8 +211,8 @@ fun CadastroClienteBottomSheet(
                 supportingText = { Text("Documento simulado e mascarado nesta prévia") },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = JsPrimary,
-                    unfocusedBorderColor = JsBorder
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()

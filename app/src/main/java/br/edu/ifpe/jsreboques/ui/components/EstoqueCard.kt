@@ -1,6 +1,6 @@
 package br.edu.ifpe.jsreboques.ui.components
 
-import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,18 +11,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.edu.ifpe.jsreboques.data.local.relation.ReboqueComEstoque
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsSurface
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
 
 @Composable
 fun EstoqueCard(
@@ -35,25 +30,23 @@ fun EstoqueCard(
     val quantidade = reboqueComEstoque.quantidadeEstoque
 
     Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = JsSurface),
-        modifier = modifier
-            .fillMaxWidth()
-            .border(1.dp, JsBorder, RoundedCornerShape(16.dp))
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = reboque.nome,
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = JsTextPrimary
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = "${reboque.modelo} • ${reboque.categoria}",
-                        fontSize = 13.sp,
-                        color = JsTextSecondary
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
@@ -65,28 +58,26 @@ fun EstoqueCard(
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     text = "$quantidade ",
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "unidades",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary,
-                    modifier = Modifier.padding(bottom = 2.dp)
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(bottom = 4.dp)
                 )
 
                 Spacer(modifier = Modifier.weight(1f))
 
                 Text(
                     text = "Disponível agora",
-                    fontSize = 12.sp,
-                    color = JsTextSecondary
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             Row(modifier = Modifier.fillMaxWidth()) {
                 SecondaryButton(
@@ -94,10 +85,10 @@ fun EstoqueCard(
                     onClick = onEntradaClick,
                     modifier = Modifier
                         .weight(1f)
-                        .height(42.dp)
+                        .height(48.dp)
                 )
 
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(12.dp))
 
                 SecondaryButton(
                     text = "− Saída",
@@ -105,7 +96,7 @@ fun EstoqueCard(
                     enabled = quantidade > 0,
                     modifier = Modifier
                         .weight(1f)
-                        .height(42.dp)
+                        .height(48.dp)
                 )
             }
         }

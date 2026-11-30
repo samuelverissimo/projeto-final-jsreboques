@@ -15,6 +15,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,20 +47,30 @@ fun InfoCard(
     type: InfoCardType = InfoCardType.INFO
 ) {
     val (bgColor, textColor, borderColor, icon) = when (type) {
-        InfoCardType.INFO -> InfoCardColors(InfoCardBg, InfoCardText, InfoCardBorder, Icons.Outlined.Info)
+        InfoCardType.INFO -> InfoCardColors(
+            MaterialTheme.colorScheme.surfaceVariant,
+            MaterialTheme.colorScheme.onSurfaceVariant,
+            MaterialTheme.colorScheme.outlineVariant,
+            Icons.Outlined.Info
+        )
         InfoCardType.WARNING -> InfoCardColors(WarningCardBg, WarningCardText, Color.Transparent, Icons.Outlined.Warning)
-        InfoCardType.ERROR -> InfoCardColors(ErrorCardBg, ErrorCardText, Color.Transparent, Icons.Outlined.Warning)
+        InfoCardType.ERROR -> InfoCardColors(
+            MaterialTheme.colorScheme.errorContainer,
+            MaterialTheme.colorScheme.onErrorContainer,
+            Color.Transparent,
+            Icons.Outlined.Warning
+        )
         InfoCardType.SUCCESS -> InfoCardColors(SuccessCardBg, SuccessCardText, Color.Transparent, Icons.Outlined.CheckCircle)
     }
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(bgColor)
             .then(
                 if (borderColor != Color.Transparent) {
-                    Modifier.border(1.dp, borderColor, RoundedCornerShape(16.dp))
+                    Modifier.border(1.dp, borderColor, RoundedCornerShape(12.dp))
                 } else Modifier
             )
             .padding(14.dp),

@@ -34,14 +34,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.MaterialTheme
 import br.edu.ifpe.jsreboques.ui.components.InfoCard
 import br.edu.ifpe.jsreboques.ui.components.InfoCardType
 import br.edu.ifpe.jsreboques.ui.components.MoneyField
 import br.edu.ifpe.jsreboques.ui.components.PrimaryButton
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,24 +73,23 @@ fun CadastroReboqueBottomSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = "Novo reboque",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = onDismissRequest) {
                     Icon(
                         imageVector = Icons.Outlined.Close,
                         contentDescription = "Fechar",
-                        tint = JsTextSecondary
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
             Text(
                 text = "Cadastre o modelo e seus preços. Campos com * são obrigatórios.",
-                fontSize = 13.sp,
-                color = JsTextSecondary
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -114,8 +110,8 @@ fun CadastroReboqueBottomSheet(
                 placeholder = { Text("Ex: Basculante 750 kg") },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = JsPrimary,
-                    unfocusedBorderColor = JsBorder
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -130,8 +126,8 @@ fun CadastroReboqueBottomSheet(
                 label = { Text("Marca *") },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = JsPrimary,
-                    unfocusedBorderColor = JsBorder
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -147,8 +143,8 @@ fun CadastroReboqueBottomSheet(
                 placeholder = { Text("Ex: BC-750") },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = JsPrimary,
-                    unfocusedBorderColor = JsBorder
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -169,8 +165,8 @@ fun CadastroReboqueBottomSheet(
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedCategoria) },
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = JsPrimary,
-                        unfocusedBorderColor = JsBorder
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
                     ),
                     modifier = Modifier
                         .menuAnchor()

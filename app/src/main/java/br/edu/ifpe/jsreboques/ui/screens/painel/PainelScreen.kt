@@ -26,8 +26,11 @@ import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Card
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,20 +41,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.edu.ifpe.jsreboques.ui.components.FooterNote
 import br.edu.ifpe.jsreboques.ui.components.JsBottomBar
 import br.edu.ifpe.jsreboques.ui.components.JsHeader
 import br.edu.ifpe.jsreboques.ui.components.StatusChip
 import br.edu.ifpe.jsreboques.ui.navigation.NavTarget
-import br.edu.ifpe.jsreboques.ui.theme.JsBackground
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsSurface
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
 import br.edu.ifpe.jsreboques.ui.theme.WarningCardBg
 import br.edu.ifpe.jsreboques.ui.theme.WarningCardText
 import br.edu.ifpe.jsreboques.util.CurrencyFormatter
@@ -71,7 +66,7 @@ fun PainelScreen(
         bottomBar = {
             JsBottomBar(currentRoute = currentRoute, onNavigate = onNavigate)
         },
-        containerColor = JsBackground
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
@@ -81,42 +76,39 @@ fun PainelScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 // Greeting
                 Text(
                     text = state.greeting,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
                     text = state.currentDateFormatted,
-                    fontSize = 14.sp,
-                    color = JsTextSecondary
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
             // Dark Blue Card - Vendas do Mês
             item {
                 Card(
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = JsPrimary),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 text = "Vendas do mês",
-                                color = Color.White.copy(alpha = 0.8f),
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium
+                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f),
+                                style = MaterialTheme.typography.labelLarge
                             )
                             Spacer(modifier = Modifier.weight(1f))
                             Text(
                                 text = state.monthYearUpper,
-                                color = Color.White.copy(alpha = 0.8f),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold
+                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f),
+                                style = MaterialTheme.typography.labelSmall
                             )
                         }
 
@@ -124,9 +116,8 @@ fun PainelScreen(
 
                         Text(
                             text = CurrencyFormatter.formatCents(state.totalVendasMesCents),
-                            color = Color.White,
-                            fontSize = 32.sp,
-                            fontWeight = FontWeight.Bold
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            style = MaterialTheme.typography.displayLarge
                         )
 
                         Spacer(modifier = Modifier.height(12.dp))
@@ -135,14 +126,14 @@ fun PainelScreen(
                             Icon(
                                 imageVector = Icons.Outlined.TrendingUp,
                                 contentDescription = null,
-                                tint = Color.White.copy(alpha = 0.9f),
+                                tint = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f),
                                 modifier = Modifier.size(18.dp)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "${state.quantidadeVendasMes} vendas realizadas • ${state.quantidadeUnidadesVendidasMes} unidades vendidas",
-                                color = Color.White.copy(alpha = 0.9f),
-                                fontSize = 13.sp
+                                text = "${state.quantidadeVendasMes} vendas realizadas • ${state.quantidadeUnidadesVendidasMes} unidades",
+                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f),
+                                style = MaterialTheme.typography.bodySmall
                             )
                         }
                     }
@@ -153,47 +144,46 @@ fun PainelScreen(
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     // Total em Estoque
                     Card(
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = JsSurface),
-                        modifier = Modifier
-                            .weight(1f)
-                            .border(1.dp, JsBorder, RoundedCornerShape(16.dp))
+                        shape = RoundedCornerShape(12.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.weight(1f)
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Icon(
                                 imageVector = Icons.Outlined.AllInbox,
                                 contentDescription = null,
-                                tint = JsTextPrimary,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(24.dp)
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = "${state.totalEmEstoque}",
-                                fontSize = 28.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = JsTextPrimary
+                                style = MaterialTheme.typography.headlineMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
                                 text = "Total em estoque",
-                                fontSize = 13.sp,
-                                color = JsTextSecondary
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "${state.totalModelosCadastrados} modelos cadastrados",
-                                fontSize = 12.sp,
-                                color = JsTextSecondary
+                                text = "${state.totalModelosCadastrados} modelos",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
 
                     // Alerta Estoque Baixo
                     Card(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(12.dp),
                         colors = CardDefaults.cardColors(containerColor = WarningCardBg),
+                        border = BorderStroke(1.dp, WarningCardText.copy(alpha = 0.1f)),
                         modifier = Modifier.weight(1f)
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
@@ -206,20 +196,18 @@ fun PainelScreen(
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = "${state.totalAlertaEstoqueBaixo}",
-                                fontSize = 28.sp,
-                                fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.headlineMedium,
                                 color = WarningCardText
                             )
                             Text(
-                                text = "Alerta de estoque baixo",
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Medium,
+                                text = "Estoque em alerta",
+                                style = MaterialTheme.typography.labelMedium,
                                 color = WarningCardText
                             )
                             Text(
                                 text = "${state.quantidadeBaixo} baixo • ${state.quantidadeZerado} zerado",
-                                fontSize = 12.sp,
-                                color = WarningCardText.copy(alpha = 0.8f)
+                                style = MaterialTheme.typography.bodySmall,
+                                color = WarningCardText.copy(alpha = 0.7f)
                             )
                         }
                     }
@@ -230,18 +218,17 @@ fun PainelScreen(
             item {
                 Text(
                     text = "Acesso rápido",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(top = 8.dp)
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         QuickAccessButton(
                             icon = Icons.Outlined.LocalShipping,
@@ -257,7 +244,7 @@ fun PainelScreen(
                         )
                         QuickAccessButton(
                             icon = Icons.Outlined.ShoppingCart,
-                            label = "Nova venda",
+                            label = "Venda",
                             onClick = { onNavigate(NavTarget.NOVA_VENDA) },
                             modifier = Modifier.weight(1f)
                         )
@@ -265,11 +252,11 @@ fun PainelScreen(
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         QuickAccessButton(
                             icon = Icons.Outlined.PersonAdd,
-                            label = "Nova compra",
+                            label = "Compra",
                             onClick = { onNavigate(NavTarget.NOVA_COMPRA) },
                             modifier = Modifier.weight(1f)
                         )
@@ -299,47 +286,47 @@ fun PainelScreen(
                 ) {
                     Text(
                         text = "Precisa de atenção",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = JsTextPrimary
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                     Spacer(modifier = Modifier.weight(1f))
                     Text(
-                        text = "Ver estoque",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = JsPrimary,
+                        text = "Ver tudo",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.clickable { onNavigate(NavTarget.ESTOQUE) }
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Card(
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = JsSurface),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(1.dp, JsBorder, RoundedCornerShape(16.dp))
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         if (state.reboquesAtencao.isEmpty()) {
                             Text(
                                 text = "Nenhum reboque em alerta no momento.",
-                                fontSize = 14.sp,
-                                color = JsTextSecondary
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         } else {
                             state.reboquesAtencao.forEachIndexed { index, item ->
                                 if (index > 0) {
-                                    Spacer(modifier = Modifier.height(12.dp))
+                                    HorizontalDivider(
+                                        modifier = Modifier.padding(vertical = 12.dp),
+                                        thickness = 0.5.dp,
+                                        color = MaterialTheme.colorScheme.outlineVariant
+                                    )
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
                                         text = item.reboque.nome,
-                                        fontSize = 15.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = JsTextPrimary,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
                                         modifier = Modifier.weight(1f)
                                     )
                                     StatusChip(quantidade = item.quantidadeEstoque)
@@ -366,10 +353,10 @@ private fun QuickAccessButton(
 ) {
     Box(
         modifier = modifier
-            .height(80.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(JsSurface)
-            .border(1.dp, JsBorder, RoundedCornerShape(16.dp))
+            .height(84.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
             .clickable { onClick() }
             .padding(8.dp),
         contentAlignment = Alignment.Center
@@ -378,15 +365,14 @@ private fun QuickAccessButton(
             Icon(
                 imageVector = icon,
                 contentDescription = label,
-                tint = JsPrimary,
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp)
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = label,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = JsTextPrimary
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     }

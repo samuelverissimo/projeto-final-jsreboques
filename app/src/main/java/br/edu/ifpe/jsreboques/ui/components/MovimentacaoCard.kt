@@ -1,7 +1,7 @@
 package br.edu.ifpe.jsreboques.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,25 +12,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.edu.ifpe.jsreboques.data.local.entity.TipoAjuste
 import br.edu.ifpe.jsreboques.data.local.relation.AjusteComDetalhes
 import br.edu.ifpe.jsreboques.data.local.relation.CompraComDetalhes
 import br.edu.ifpe.jsreboques.data.local.relation.VendaComDetalhes
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsSurface
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
-import br.edu.ifpe.jsreboques.ui.theme.StatusNormalBg
-import br.edu.ifpe.jsreboques.ui.theme.StatusNormalText
+import br.edu.ifpe.jsreboques.ui.theme.VerdeFundo
+import br.edu.ifpe.jsreboques.ui.theme.VerdeTexto
 import br.edu.ifpe.jsreboques.util.CurrencyFormatter
 import br.edu.ifpe.jsreboques.util.DateFormatter
 
@@ -72,13 +67,12 @@ fun MovimentacaoCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = JsSurface),
-        modifier = modifier
-            .fillMaxWidth()
-            .border(1.dp, JsBorder, RoundedCornerShape(16.dp))
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             // Header Row: Type & Code + Date
             val (headerTitle, subtitle, quantidadeChipText, isPositiveChip, valorText) = when (movimentacao) {
                 is MovimentacaoUi.Venda -> {
@@ -117,50 +111,58 @@ fun MovimentacaoCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = headerTitle,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
                 )
 
                 Spacer(modifier = Modifier.weight(1f))
 
                 Text(
                     text = DateFormatter.formatShortDate(movimentacao.timestamp),
-                    fontSize = 12.sp,
-                    color = JsTextSecondary
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             // Reboque Name & Subtitle
             Text(
                 text = movimentacao.itemNome,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = JsTextPrimary
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = subtitle,
-                fontSize = 13.sp,
-                color = JsTextSecondary
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Quantity Chip & Value Row
             Row(verticalAlignment = Alignment.CenterVertically) {
+                val chipColor = if (isPositiveChip) {
+                    VerdeTexto
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                }
+                val chipBg = if (isPositiveChip) {
+                    VerdeFundo
+                } else {
+                    MaterialTheme.colorScheme.surfaceVariant
+                }
+
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (isPositiveChip) StatusNormalBg else Color(0xFFF1F5F9))
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(chipBg)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = quantidadeChipText,
-                        color = if (isPositiveChip) StatusNormalText else JsTextPrimary,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold
+                        color = chipColor,
+                        style = MaterialTheme.typography.labelLarge
                     )
                 }
 
@@ -168,19 +170,18 @@ fun MovimentacaoCard(
 
                 Text(
                     text = valorText,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Stock transition row
             Text(
-                text = "Estoque antes → depois: ${movimentacao.saldoAntes} → ${movimentacao.saldoDepois} un.",
-                fontSize = 12.sp,
-                color = JsTextSecondary
+                text = "Estoque: ${movimentacao.saldoAntes} → ${movimentacao.saldoDepois} un.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

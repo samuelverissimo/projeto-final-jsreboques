@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,9 +23,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import br.edu.ifpe.jsreboques.ui.components.FilterChipRow
 import br.edu.ifpe.jsreboques.ui.components.FooterNote
 import br.edu.ifpe.jsreboques.ui.components.JsBottomBar
@@ -32,11 +31,6 @@ import br.edu.ifpe.jsreboques.ui.components.JsHeader
 import br.edu.ifpe.jsreboques.ui.components.ReboqueCard
 import br.edu.ifpe.jsreboques.ui.components.SearchField
 import br.edu.ifpe.jsreboques.ui.navigation.NavTarget
-import br.edu.ifpe.jsreboques.ui.theme.JsBackground
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsSecondary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
 
 @Composable
 fun ReboquesScreen(
@@ -56,14 +50,19 @@ fun ReboquesScreen(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { viewModel.openModal() },
-                containerColor = JsSecondary,
-                contentColor = JsPrimary,
-                shape = RoundedCornerShape(24.dp),
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(12.dp),
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Novo reboque", fontWeight = FontWeight.Bold) }
+                text = { 
+                    Text(
+                        text = "Novo reboque",
+                        style = MaterialTheme.typography.labelLarge
+                    ) 
+                }
             )
         },
-        containerColor = JsBackground
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -73,7 +72,7 @@ fun ReboquesScreen(
             SearchField(
                 value = state.searchQuery,
                 onValueChange = { viewModel.onSearchQueryChanged(it) },
-                placeholder = "Buscar por nome"
+                placeholder = "Buscar por nome..."
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -84,30 +83,29 @@ fun ReboquesScreen(
                 onCategorySelected = { viewModel.onCategorySelected(it) }
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Subtitle info row
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                    .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = "${state.filteredReboques.size} reboques",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = JsTextPrimary
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
                     text = "Nome A–Z",
-                    fontSize = 13.sp,
-                    color = JsTextSecondary
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             LazyColumn(
                 modifier = Modifier

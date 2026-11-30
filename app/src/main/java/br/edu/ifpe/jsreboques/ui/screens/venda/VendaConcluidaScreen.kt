@@ -45,13 +45,7 @@ import br.edu.ifpe.jsreboques.ui.components.SecondaryButton
 import br.edu.ifpe.jsreboques.ui.navigation.NavTarget
 import br.edu.ifpe.jsreboques.ui.theme.InfoCardBg
 import br.edu.ifpe.jsreboques.ui.theme.InfoCardBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsBackground
-import br.edu.ifpe.jsreboques.ui.theme.JsBorder
-import br.edu.ifpe.jsreboques.ui.theme.JsPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsSecondary
-import br.edu.ifpe.jsreboques.ui.theme.JsSurface
-import br.edu.ifpe.jsreboques.ui.theme.JsTextPrimary
-import br.edu.ifpe.jsreboques.ui.theme.JsTextSecondary
+import androidx.compose.material3.MaterialTheme
 import br.edu.ifpe.jsreboques.ui.theme.StatusNormalBg
 import br.edu.ifpe.jsreboques.ui.theme.StatusNormalText
 import br.edu.ifpe.jsreboques.util.CurrencyFormatter
@@ -92,7 +86,7 @@ fun VendaConcluidaScreen(
         bottomBar = {
             JsBottomBar(currentRoute = currentRoute, onNavigate = onNavigate)
         },
-        containerColor = JsBackground
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -125,67 +119,67 @@ fun VendaConcluidaScreen(
                 text = "Venda registrada!",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = JsTextPrimary
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = "$quantidade unidades vendidas para\n$clienteNome.",
                 fontSize = 14.sp,
-                color = JsTextSecondary,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
 
             // Item summary card
             Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = JsSurface),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, JsBorder, RoundedCornerShape(16.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = reboqueNome,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
-                        color = JsTextPrimary
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Marca / Modelo", fontSize = 13.sp, color = JsTextSecondary)
+                        Text("Marca / Modelo", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
-                        Text(reboqueModelo, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                        Text(reboqueModelo, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
 
                     Spacer(modifier = Modifier.height(6.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Quantidade", fontSize = 13.sp, color = JsTextSecondary)
+                        Text("Quantidade", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
-                        Text("$quantidade unidades", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                        Text("$quantidade unidades", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
 
                     Spacer(modifier = Modifier.height(6.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Preço unitário", fontSize = 13.sp, color = JsTextSecondary)
+                        Text("Preço unitário", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
-                        Text(CurrencyFormatter.formatCents(valorUnitarioCents), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                        Text(CurrencyFormatter.formatCents(valorUnitarioCents), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))
-                    Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(JsBorder))
+                    Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Valor total", fontSize = 14.sp, color = JsTextSecondary)
+                        Text("Valor total", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
                         Text(
                             CurrencyFormatter.formatCents(valorTotalCents),
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
-                            color = JsPrimary
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -193,24 +187,24 @@ fun VendaConcluidaScreen(
 
             // Card "Estoque atualizado"
             Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = InfoCardBg),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .border(1.dp, InfoCardBorder, RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RoundedCornerShape(12.dp))
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Estoque atualizado", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = JsPrimary)
+                        Text("Estoque atualizado", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                         Spacer(modifier = Modifier.weight(1f))
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFFE2E8F0))
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
                                 .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Text("−$quantidade un.", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                            Text("−$quantidade un.", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                         }
                     }
 
@@ -226,33 +220,33 @@ fun VendaConcluidaScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(Color.White)
+                                .background(MaterialTheme.colorScheme.surface)
                                 .padding(12.dp)
                         ) {
                             Column {
-                                Text("Antes da venda", fontSize = 11.sp, color = JsTextSecondary)
-                                Text("$saldoAntes un.", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                                Text("Antes da venda", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("$saldoAntes un.", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
 
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = null,
-                            tint = JsTextSecondary,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
 
-                        // Após (highlighted in light blue)
+                        // Após (highlighted in primary container)
                         Box(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(JsSecondary)
+                                .background(MaterialTheme.colorScheme.primary)
                                 .padding(12.dp)
                         ) {
                             Column {
-                                Text("Após a venda", fontSize = 11.sp, color = JsPrimary)
-                                Text("$saldoDepois un.", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = JsPrimary)
+                                Text("Após a venda", fontSize = 11.sp, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                                Text("$saldoDepois un.", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary)
                             }
                         }
                     }
@@ -260,9 +254,9 @@ fun VendaConcluidaScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Total geral em estoque", fontSize = 12.sp, color = JsTextSecondary)
+                        Text("Total geral em estoque", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.weight(1f))
-                        Text("${state.totalEstoqueGeral + quantidade} → ${state.totalEstoqueGeral} un.", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JsTextPrimary)
+                        Text("${state.totalEstoqueGeral + quantidade} → ${state.totalEstoqueGeral} un.", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }
