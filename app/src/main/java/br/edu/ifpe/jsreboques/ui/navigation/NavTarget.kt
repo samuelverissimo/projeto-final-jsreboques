@@ -1,6 +1,7 @@
 package br.edu.ifpe.jsreboques.ui.navigation
 
 enum class NavTarget(val route: String) {
+    LOGIN("login"),
     PAINEL("painel"),
     REBOQUES("reboques"),
     ESTOQUE("estoque"),
