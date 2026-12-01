@@ -24,8 +24,17 @@ class LoginViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
-    private val auth = FirebaseAuth.getInstance()
-    private val db = FirebaseFirestore.getInstance()
+    private val auth: FirebaseAuth? = try {
+        FirebaseAuth.getInstance()
+    } catch (_: Exception) {
+        null
+    }
+
+    private val db: FirebaseFirestore? = try {
+        FirebaseFirestore.getInstance()
+    } catch (_: Exception) {
+        null
+    }
 
     fun onEmailChanged(email: String) {
         _uiState.update { it.copy(email = email, errorMessage = null) }
@@ -41,6 +50,11 @@ class LoginViewModel : ViewModel() {
 
         if (email.isEmpty() || senha.isEmpty()) {
             _uiState.update { it.copy(errorMessage = "Preencha e-mail e senha.") }
+            return
+        }
+
+        if (auth == null || db == null) {
+            _uiState.update { it.copy(errorMessage = "Firebase não configurado (google-services.json ausente).") }
             return
         }
 

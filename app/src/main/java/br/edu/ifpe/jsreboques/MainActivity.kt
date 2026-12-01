@@ -17,7 +17,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val repository = JsRepository(AppDatabase.getInstance(applicationContext))
-        val currentUser = FirebaseAuth.getInstance().currentUser
+        val currentUser = try {
+            if (com.google.firebase.FirebaseApp.getApps(applicationContext).isNotEmpty()) {
+                FirebaseAuth.getInstance().currentUser
+            } else null
+        } catch (e: Exception) {
+            null
+        }
         val startDest = if (currentUser != null) NavTarget.PAINEL.route else NavTarget.LOGIN.route
 
         setContent {
