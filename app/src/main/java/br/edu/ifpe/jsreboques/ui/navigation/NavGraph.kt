@@ -26,6 +26,8 @@ import br.edu.ifpe.jsreboques.ui.screens.painel.PainelScreen
 import br.edu.ifpe.jsreboques.ui.screens.painel.PainelViewModel
 import br.edu.ifpe.jsreboques.ui.screens.reboques.ReboquesScreen
 import br.edu.ifpe.jsreboques.ui.screens.reboques.ReboquesViewModel
+import br.edu.ifpe.jsreboques.ui.screens.usuarios.GerenciarUsuariosScreen
+import br.edu.ifpe.jsreboques.ui.screens.usuarios.GerenciarUsuariosViewModel
 import br.edu.ifpe.jsreboques.ui.screens.venda.NovaVendaScreen
 import br.edu.ifpe.jsreboques.ui.screens.venda.NovaVendaViewModel
 import br.edu.ifpe.jsreboques.ui.screens.venda.VendaConcluidaScreen
@@ -58,7 +60,7 @@ fun NavGraph(
             val loginVm: LoginViewModel = viewModel()
             LoginScreen(
                 viewModel = loginVm,
-                onLoginSuccess = { role ->
+                onLoginSuccess = { _ ->
                     navController.navigate(NavTarget.PAINEL.route) {
                         popUpTo(NavTarget.LOGIN.route) { inclusive = true }
                     }
@@ -163,6 +165,16 @@ fun NavGraph(
         composable(NavTarget.HISTORICO.route) {
             val vm: HistoricoViewModel = viewModel(factory = HistoricoViewModel.Factory(repository))
             HistoricoScreen(
+                viewModel = vm,
+                currentRoute = currentRoute,
+                onNavigate = navigateToTarget,
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+
+        composable(NavTarget.GERENCIAR_USUARIOS.route) {
+            val vm: GerenciarUsuariosViewModel = viewModel(factory = GerenciarUsuariosViewModel.Factory())
+            GerenciarUsuariosScreen(
                 viewModel = vm,
                 currentRoute = currentRoute,
                 onNavigate = navigateToTarget,

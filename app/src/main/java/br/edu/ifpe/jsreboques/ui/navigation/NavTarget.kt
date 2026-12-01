@@ -10,7 +10,8 @@ enum class NavTarget(val route: String) {
     VENDA_CONCLUIDA("venda_concluida/{vendaId}"),
     NOVA_COMPRA("nova_compra"),
     COMPRA_CONFIRMADA("compra_confirmada/{compraId}"),
-    HISTORICO("historico");
+    HISTORICO("historico"),
+    GERENCIAR_USUARIOS("gerenciar_usuarios");
 
     companion object {
         fun createVendaConcluidaRoute(vendaId: Long) = "venda_concluida/$vendaId"

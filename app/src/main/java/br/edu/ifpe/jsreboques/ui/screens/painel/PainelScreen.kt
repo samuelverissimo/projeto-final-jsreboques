@@ -272,6 +272,12 @@ fun PainelScreen(
                             onClick = { onNavigate(NavTarget.HISTORICO) },
                             modifier = Modifier.weight(1f)
                         )
+                        QuickAccessButton(
+                            icon = Icons.Outlined.PersonAdd,
+                            label = "Usuários",
+                            onClick = { onNavigate(NavTarget.GERENCIAR_USUARIOS) },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
             }
