@@ -8,19 +8,25 @@ import androidx.navigation.compose.rememberNavController
 import br.edu.ifpe.jsreboques.data.local.AppDatabase
 import br.edu.ifpe.jsreboques.data.repository.JsRepository
 import br.edu.ifpe.jsreboques.ui.navigation.NavGraph
+import br.edu.ifpe.jsreboques.ui.navigation.NavTarget
 import br.edu.ifpe.jsreboques.ui.theme.JSReboquesTheme
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val repository = JsRepository(AppDatabase.getInstance(applicationContext))
+        val currentUser = FirebaseAuth.getInstance().currentUser
+        val startDest = if (currentUser != null) NavTarget.PAINEL.route else NavTarget.LOGIN.route
+
         setContent {
             JSReboquesTheme {
                 val navController = rememberNavController()
                 NavGraph(
                     navController = navController,
-                    repository = repository
+                    repository = repository,
+                    startDestination = startDest
                 )
             }
         }

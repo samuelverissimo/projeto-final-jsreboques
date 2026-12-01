@@ -20,6 +20,8 @@ import br.edu.ifpe.jsreboques.ui.screens.estoque.EstoqueScreen
 import br.edu.ifpe.jsreboques.ui.screens.estoque.EstoqueViewModel
 import br.edu.ifpe.jsreboques.ui.screens.historico.HistoricoScreen
 import br.edu.ifpe.jsreboques.ui.screens.historico.HistoricoViewModel
+import br.edu.ifpe.jsreboques.ui.screens.login.LoginScreen
+import br.edu.ifpe.jsreboques.ui.screens.login.LoginViewModel
 import br.edu.ifpe.jsreboques.ui.screens.painel.PainelScreen
 import br.edu.ifpe.jsreboques.ui.screens.painel.PainelViewModel
 import br.edu.ifpe.jsreboques.ui.screens.reboques.ReboquesScreen
@@ -32,7 +34,8 @@ import br.edu.ifpe.jsreboques.ui.screens.venda.VendaConcluidaViewModel
 @Composable
 fun NavGraph(
     navController: NavHostController,
-    repository: JsRepository
+    repository: JsRepository,
+    startDestination: String = NavTarget.PAINEL.route
 ) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
@@ -49,8 +52,20 @@ fun NavGraph(
 
     NavHost(
         navController = navController,
-        startDestination = NavTarget.PAINEL.route
+        startDestination = startDestination
     ) {
+        composable(NavTarget.LOGIN.route) {
+            val loginVm: LoginViewModel = viewModel()
+            LoginScreen(
+                viewModel = loginVm,
+                onLoginSuccess = { role ->
+                    navController.navigate(NavTarget.PAINEL.route) {
+                        popUpTo(NavTarget.LOGIN.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+
         composable(NavTarget.PAINEL.route) {
             val vm: PainelViewModel = viewModel(factory = PainelViewModel.Factory(repository))
             PainelScreen(

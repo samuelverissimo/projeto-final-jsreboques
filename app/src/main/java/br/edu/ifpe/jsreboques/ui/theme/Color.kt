@@ -2,6 +2,9 @@ package br.edu.ifpe.jsreboques.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+val JsPrimary = Color(0xFF1E3A8A)
+val JsTextSecondary = Color(0xFF64748B)
+
 // Semantic colors for Info/Status components
 val InfoCardBg = Color(0xFFEFF6FF)
 val InfoCardBorder = Color(0xFFBFDBFE)
