@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "761379738618",
+    "project_id": "js-reboques",
+    "storage_bucket": "js-reboques.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:761379738618:android:915cdb972c44289a05ca43",
+        "android_client_info": {
+          "package_name": "br.edu.ifpe.jsreboques"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5HtsYsSxH-mhxXXVQVTc85TXJfIxicOI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

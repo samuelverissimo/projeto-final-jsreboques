@@ -3,6 +3,7 @@ package br.edu.ifpe.jsreboques.ui.screens.usuarios
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,11 +51,11 @@ class GerenciarUsuariosViewModel : ViewModel() {
     fun carregarUsuarios() {
         viewModelScope.launch {
             try {
-                _uiState.update { it.copy(isLoading = true) }
+                _uiState.update { it.copy(isLoading = true, errorMessage = null) }
                 if (db == null) {
                     val localList = listOf(
                         UsuarioUiModel("1", "Admin JS Reboques", "jsreboqueseservicos@gmail.com", "ADMINISTRADOR", true),
-                        UsuarioUiModel("2", "Samuka Games", "samukagames009@gmail.com", "COMUM", true)
+                        UsuarioUiModel("2", "Funcionário Padrão", "funcionario@jsreboques.com", "FUNCIONARIO", true)
                     )
                     _uiState.update { it.copy(usuarios = localList, isLoading = false) }
                     return@launch
@@ -66,23 +67,19 @@ class GerenciarUsuariosViewModel : ViewModel() {
                         uid = doc.id,
                         nome = doc.getString("nome") ?: "Sem nome",
                         email = doc.getString("email") ?: "",
-                        tipoUsuario = doc.getString("tipoUsuario") ?: "COMUM",
+                        tipoUsuario = doc.getString("tipoUsuario") ?: "FUNCIONARIO",
                         ativo = doc.getBoolean("ativo") ?: true
                     )
                 }
                 val finalLista = if (lista.isEmpty()) {
                     listOf(
                         UsuarioUiModel("1", "Admin JS Reboques", "jsreboqueseservicos@gmail.com", "ADMINISTRADOR", true),
-                        UsuarioUiModel("2", "Samuka Games", "samukagames009@gmail.com", "COMUM", true)
+                        UsuarioUiModel("2", "Funcionário Padrão", "funcionario@jsreboques.com", "FUNCIONARIO", true)
                     )
                 } else lista
                 _uiState.update { it.copy(usuarios = finalLista, isLoading = false) }
-            } catch (_: Exception) {
-                val localList = listOf(
-                    UsuarioUiModel("1", "Admin JS Reboques", "jsreboqueseservicos@gmail.com", "ADMINISTRADOR", true),
-                    UsuarioUiModel("2", "Samuka Games", "samukagames009@gmail.com", "COMUM", true)
-                )
-                _uiState.update { it.copy(usuarios = localList, isLoading = false, errorMessage = null) }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(isLoading = false, errorMessage = "Erro ao carregar usuários: ${e.localizedMessage}") }
             }
         }
     }
@@ -119,8 +116,19 @@ class GerenciarUsuariosViewModel : ViewModel() {
                     return@launch
                 }
 
-                val result = auth.createUserWithEmailAndPassword(email, senha).await()
-                val uid = result.user?.uid ?: java.util.UUID.randomUUID().toString()
+                // Use secondary FirebaseApp instance to create user in Auth without signing out the admin
+                val primaryApp = FirebaseApp.getInstance()
+                val secondaryAppName = "SecondaryAuthApp"
+                val secondaryApp = try {
+                    FirebaseApp.getInstance(secondaryAppName)
+                } catch (_: Exception) {
+                    FirebaseApp.initializeApp(primaryApp.applicationContext, primaryApp.options, secondaryAppName)
+                }
+                val secondaryAuth = FirebaseAuth.getInstance(secondaryApp)
+
+                val result = secondaryAuth.createUserWithEmailAndPassword(email, senha).await()
+                val uid = result.user?.uid ?: throw IllegalStateException("UID não gerado")
+                secondaryAuth.signOut()
 
                 val userMap = mapOf(
                     "nome" to nome,
@@ -135,19 +143,15 @@ class GerenciarUsuariosViewModel : ViewModel() {
                     it.copy(
                         isLoading = false,
                         isDialogCadastroOpen = false,
-                        successMessage = "Usuário $email cadastrado com sucesso!"
+                        successMessage = "Usuário $email cadastrado com sucesso no Firebase!"
                     )
                 }
                 carregarUsuarios()
-            } catch (_: Exception) {
-                val novo = UsuarioUiModel(java.util.UUID.randomUUID().toString(), nome, email, tipoUsuario, true)
-                val atualizada = _uiState.value.usuarios + novo
+            } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
-                        usuarios = atualizada,
                         isLoading = false,
-                        isDialogCadastroOpen = false,
-                        successMessage = "Usuário $email cadastrado com sucesso (Modo Local)!"
+                        errorMessage = "Erro ao cadastrar usuário: ${e.localizedMessage ?: e.message ?: "Tente novamente."}"
                     )
                 }
             }
