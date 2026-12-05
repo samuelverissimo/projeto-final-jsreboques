@@ -123,3 +123,36 @@ Este documento registra como ferramentas de Inteligência Artificial (Android St
 ## 6. Diretrizes de Uso da IA
 1. Todo o código gerado foi revisado, testado e validado via compilação e testes unitários no Android Studio.
 2. Cada membro da equipe é responsável por registrar seus próprios prompts e contribuições específicas.
+
+---
+
+## 7. Integração Firebase
+- **Autor:** Pedro Henrique
+- **Prompt:**
+  > "Preciso finalizar a integração deste projeto Android com o Firebase. O arquivo google-services.json já está na pasta app/.
+  >
+  > REGRAS GERAIS:
+  > - NÃO altere a estrutura que já existe no projeto (arquivos, pastas, módulos, configurações, dependências e plugins atuais).
+  > - Siga apenas as ordens abaixo e altere somente o que for estritamente necessário para cumpri-las.
+  > - Respeite a sintaxe que o projeto já usa (Groovy ou Kotlin DSL) e o padrão já adotado (bloco plugins ou buildscript).
+  > - Não faça o sync automaticamente; quero revisar antes.
+  >
+  > TAREFAS:
+  > 1. No build.gradle (ou .kts) da raiz do projeto, declare o plugin com.google.gms.google-services na versão 4.6.0 com "apply false".
+  >
+  > 2. No app/build.gradle (ou .kts), aplique o plugin com.google.gms.google-services no bloco plugins e adicione nas dependencies:
+  >    - implementation platform("com.google.firebase:firebase-bom:35.2.0")
+  >    - implementation "com.google.firebase:firebase-analytics" (sem versão, pois a BoM controla)
+  >
+  > 3. Verifique se o minSdk do módulo app é 24 ou maior, pois a BoM 35 exige isso. Se for menor, me avise ANTES de alterar qualquer coisa.
+  >
+  > 4. Confira se o package_name do google-services.json é igual ao applicationId do app/build.gradle e me avise se forem diferentes, sem corrigir por conta própria.
+  >
+  > 5. Confira se google() e mavenCentral() estão nos repositórios. Só adicione se estiverem faltando.
+  >
+  > REGISTRO OBRIGATÓRIO:
+  > Registre este prompt, exatamente como foi enviado, no arquivo USO_DE_IA que já existe no projeto, com a autoria "Pedro Henrique". Apenas adicione o registro ao final do arquivo, sem apagar nem alterar o conteúdo existente.
+  >
+  > AO FINAL:
+  > Liste exatamente quais arquivos você alterou e o que mudou em cada um."
+
