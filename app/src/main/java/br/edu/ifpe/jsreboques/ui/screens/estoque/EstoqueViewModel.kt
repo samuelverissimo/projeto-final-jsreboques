@@ -18,7 +18,7 @@ data class EstoqueUiState(
     val filteredReboques: List<ReboqueComEstoque> = emptyList(),
     val searchQuery: String = "",
     val selectedFilter: String = "Todos",
-    val filterOptions: List<String> = listOf("Todos", "Normal", "Baixo", "Zero"),
+    val filterOptions: List<String> = listOf("Todos", "Até R$ 5k", "R$ 5k - R$ 10k", "Acima de R$ 10k", "Normal (3+)", "Baixo (1-2)", "Zero (0)"),
     val totalDisponivel: Int = 0,
     val totalModelos: Int = 0,
     val modelosPrecisamReposicao: Int = 0,
@@ -48,12 +48,16 @@ class EstoqueViewModel(private val repository: JsRepository) : ViewModel() {
 
         val filtered = list.filter { item ->
             val matchesQuery = item.reboque.nome.contains(query, ignoreCase = true) ||
-                    item.reboque.modelo.contains(query, ignoreCase = true)
+                    item.reboque.modelo.contains(query, ignoreCase = true) ||
+                    item.reboque.categoria.contains(query, ignoreCase = true)
 
             val matchesFilter = when (filter) {
-                "Normal" -> item.quantidadeEstoque >= 3
-                "Baixo" -> item.quantidadeEstoque in 1..2
-                "Zero" -> item.quantidadeEstoque == 0
+                "Até R$ 5k" -> item.reboque.valorVendaCents < 500_000L
+                "R$ 5k - R$ 10k" -> item.reboque.valorVendaCents in 500_000L..1_000_000L
+                "Acima de R$ 10k" -> item.reboque.valorVendaCents > 1_000_000L
+                "Normal (3+)" -> item.quantidadeEstoque >= 3
+                "Baixo (1-2)" -> item.quantidadeEstoque in 1..2
+                "Zero (0)" -> item.quantidadeEstoque == 0
                 else -> true
             }
 

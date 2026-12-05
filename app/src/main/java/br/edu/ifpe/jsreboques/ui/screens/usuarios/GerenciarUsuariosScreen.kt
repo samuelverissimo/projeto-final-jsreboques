@@ -31,7 +31,7 @@ fun GerenciarUsuariosScreen(
     var nomeInput by remember { mutableStateOf("") }
     var emailInput by remember { mutableStateOf("") }
     var senhaInput by remember { mutableStateOf("") }
-    var tipoInput by remember { mutableStateOf("COMUM") }
+    var tipoInput by remember { mutableStateOf("FUNCIONARIO") }
 
     Scaffold(
         topBar = {
@@ -155,13 +155,18 @@ fun GerenciarUsuariosScreen(
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Perfil:")
-                            RadioButton(selected = tipoInput == "COMUM", onClick = { tipoInput = "COMUM" })
-                            Text("Comum")
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Perfil:", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                            RadioButton(selected = tipoInput == "FUNCIONARIO", onClick = { tipoInput = "FUNCIONARIO" })
+                            Text("Funcionário", fontSize = 13.sp)
                             RadioButton(selected = tipoInput == "ADMINISTRADOR", onClick = { tipoInput = "ADMINISTRADOR" })
-                            Text("Admin")
+                            Text("Admin", fontSize = 13.sp)
                         }
+                        Text(
+                            text = "Nota: Funcionários têm acesso operacional limitado (vendas e estoque), sem permissão para gerenciar usuários.",
+                            fontSize = 11.sp,
+                            color = JsTextSecondary
+                        )
                     }
                 },
                 confirmButton = {
